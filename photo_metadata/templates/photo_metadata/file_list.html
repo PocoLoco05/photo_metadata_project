@@ -1,0 +1,13 @@
+<h2>Список файлов</h2>
+<p>{{ message }}</p>
+<ul>
+    {% for file in files %}
+    <li><strong>{{ file.filename }}</strong>
+        <ul>
+            {% for key, value in file.data.items %}
+            <li>{{ key }}: {{ value }}</li>
+            {% endfor %}
+        </ul>
+    </li>
+    {% endfor %}
+</ul>
