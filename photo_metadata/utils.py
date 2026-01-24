@@ -19,12 +19,12 @@ def save_to_file(data, format):
                 f,
                 indent=4
             )
-    elif format.lower() == 'xml':
-        root = ET.Element('PhotoMetadata')
-        for key, value in data.items():
-            ET.SubElement(root, key).text = str(value)
-        tree = ET.ElementTree(root)
-        tree.write(filepath, encoding='utf-8', xml_declaration=True)
+    # elif format.lower() == 'xml':
+    #     root = ET.Element('PhotoMetadata')
+    #     for key, value in data.items():
+    #         ET.SubElement(root, key).text = str(value)
+    #     tree = ET.ElementTree(root)
+    #     tree.write(filepath, encoding='utf-8', xml_declaration=True)
 
 def validate_and_parse_file(filepath):
     if filepath.endswith('.json'):
@@ -33,11 +33,11 @@ def validate_and_parse_file(filepath):
                 return json.load(f)
         except Exception:
             return None
-    elif filepath.endswith('.xml'):
-        try:
-            tree = ET.parse(filepath)
-            root = tree.getroot()
-            return {child.tag: child.text for child in root}
-        except Exception:
-            return None
-    return None
+    # elif filepath.endswith('.xml'):
+    #     try:
+    #         tree = ET.parse(filepath)
+    #         root = tree.getroot()
+    #         return {child.tag: child.text for child in root}
+    #     except Exception:
+    #         return None
+    # return None
