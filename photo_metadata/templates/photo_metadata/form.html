@@ -1,14 +1,14 @@
-<h2>Добавить метаданные</h2>
+<h2>Add metadata</h2>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Сохранить</button>
+    <button type="submit">Save</button>
 </form>
 
-<h2>Загрузить файл</h2>
+<h2>Upload a file</h2>
 <form method="post" enctype="multipart/form-data" action="/upload/">
     {% csrf_token %}
     {{ upload_form.as_p }}
-    <button type="submit">Загрузить</button>
+    <button type="submit">Upload</button>
 </form>
 <p>{{ message }}</p>

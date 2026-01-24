@@ -31,9 +31,9 @@ def upload_file(request):
             data = validate_and_parse_file(filepath)
             if not data:
                 os.remove(filepath)
-                message = "Файл невалиден и был удалён."
+                message = "File was deleted."
             else:
-                message = "Файл успешно загружен."
+                message = "File was successfully uploaded."
     else:
         form = UploadFileForm()
     return render(request, 'photo_metadata/form.html', {'upload_form': form, 'message': message})
@@ -42,7 +42,7 @@ def file_list(request):
     if not os.path.exists(DATA_DIR):
         return render(request, 'photo_metadata/file_list.html', {'files': [], 'message': 'Нет файлов.'})
 
-    files = [f for f in os.listdir(DATA_DIR) if f.endswith(('.json', '.xml'))]
+    files = [f for f in os.listdir(DATA_DIR) if f.endswith('.json')]
     data_list = []
 
     for file in files:
